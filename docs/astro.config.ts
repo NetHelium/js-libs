@@ -34,15 +34,11 @@ export default defineConfig({
       sidebar: [
         {
           label: "Helium Connect",
-          autogenerate: {
-            directory: "helium-connect/forms",
-          },
+          items: [{ autogenerate: { directory: "helium-connect/forms" } }],
         },
         {
           label: "Tracking HCT",
-          autogenerate: {
-            directory: "hct-tracking",
-          },
+          items: [{ autogenerate: { directory: "hct-tracking" } }],
         },
       ],
     }),

@@ -1,4 +1,7 @@
 {
   "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["lodash-es", "node"]
+  },
   "include": ["bin/**/*", "src/**/*", "scripts/**/*"]
 }

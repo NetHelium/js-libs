@@ -273,7 +273,7 @@ export const parseCookie = (cookieString: string, decoding?: CookieOptions["enco
         cookieData.expires = new Date(Date.parse(value!));
         break;
       case "Max-Age":
-        cookieData.maxAge = Number.parseInt(value!);
+        cookieData.maxAge = Number.parseInt(value!, 10);
         break;
       case "HttpOnly":
         cookieData.httpOnly = true;

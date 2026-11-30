@@ -6,9 +6,11 @@
   "useGitignore": true,
   "ignorePaths": ["pnpm-lock.yaml", ".vscode"],
   "words": [
+    "biomejs",
     "csspart",
     "cssvar",
     "describedby",
+    "esbuild",
     "evenodd",
     "firefox",
     "github",

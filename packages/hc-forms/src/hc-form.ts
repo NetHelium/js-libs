@@ -9,7 +9,7 @@ import {
   getMatchingParamsFromUrl,
   getUrlWithParams,
 } from "@net-helium/lib/utils";
-import { LitElement, type PropertyValues, css, html } from "lit";
+import { css, html, LitElement, type PropertyValues } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
 import en from "./i18n/en.json";
 import fr from "./i18n/fr.json";

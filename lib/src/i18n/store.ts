@@ -128,10 +128,8 @@ export const translate = (
   for (const [idx, identifier] of identifiers.entries()) {
     if (idx === 0) {
       value = localeDictionary[identifier];
-    } else {
-      if (value !== undefined && typeof value !== "string") {
-        value = value[identifier];
-      }
+    } else if (value !== undefined && typeof value !== "string") {
+      value = value[identifier];
     }
 
     if (value === undefined) break;

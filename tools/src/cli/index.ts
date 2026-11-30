@@ -2,18 +2,18 @@ import type { ChildProcess } from "node:child_process";
 import path from "node:path";
 import arg from "arg";
 import { build } from "esbuild";
-import { type NhCliOptions, defineConfig } from "../";
+import { defineConfig, type NhCliOptions } from "../";
 import { cmd, pathExists } from "../utils";
 import {
-  type StorybookRunnerOptions,
-  type TestRunnerOptions,
   browsers as availableBrowsers,
   commands as availableCommands,
   environments as availableEnvironments,
   buildRunner,
   devRunner,
   packRunner,
+  type StorybookRunnerOptions,
   storybookRunner,
+  type TestRunnerOptions,
   testRunner,
   tsCheckRunner,
 } from "./runners";
@@ -126,7 +126,7 @@ const args = arg({
   "-w": "--watch",
 });
 
-let childProcess: ChildProcess | undefined = undefined;
+let childProcess: ChildProcess | undefined;
 
 /**
  * TypeScript check runner.
@@ -225,11 +225,14 @@ if (args._.includes("pack")) {
  * code to the result of the runner in order to make CI fail if there was an error.
  */
 if (childProcess) {
-  await new Promise((resolve) => {
-    childProcess.on("close", resolve);
-  });
+  if (childProcess.exitCode === null && childProcess.signalCode === null) {
+    await new Promise((resolve, reject) => {
+      childProcess.once("close", resolve);
+      childProcess.once("error", reject);
+    });
+  }
 
-  if (childProcess.exitCode) {
+  if (childProcess.exitCode !== null) {
     process.exitCode = childProcess.exitCode;
   }
 }

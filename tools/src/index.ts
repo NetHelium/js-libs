@@ -3,8 +3,8 @@ import type {
   BuildRunnerOptions,
   PackRunnerOptions,
   StorybookRunnerOptions,
-  TSCheckRunnerOptions,
   TestRunnerOptions,
+  TSCheckRunnerOptions,
 } from "./cli/runners";
 import type { DeepPartial } from "./utils";
 

@@ -23,7 +23,9 @@
   },
   "main": "./dist/hc-forms.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "publishConfig": {
     "access": "public"
   },
@@ -33,6 +35,13 @@
     "@types/node": "catalog:",
     "lit": "catalog:"
   },
-  "keywords": ["hélium connect", "net hélium", "form", "formulaire", "intégration", "crm"],
+  "keywords": [
+    "hélium connect",
+    "net hélium",
+    "form",
+    "formulaire",
+    "intégration",
+    "crm"
+  ],
   "license": "MIT"
 }

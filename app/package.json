@@ -4,18 +4,12 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "concurrently -n server,client \"./src/server/index.ts\" \"astro dev\""
+    "dev": "astro dev"
   },
   "dependencies": {
     "@net-helium/hc-forms": "workspace:*",
-    "@tailwindcss/vite": "^4.1.8",
+    "@tailwindcss/vite": "^4.3.5",
     "astro": "catalog:",
-    "express": "^5.1.0",
-    "tailwindcss": "^4.1.8"
-  },
-  "devDependencies": {
-    "@types/express": "^5.0.2",
-    "concurrently": "catalog:",
-    "tsx": "catalog:"
+    "tailwindcss": "^4.3.5"
   }
 }

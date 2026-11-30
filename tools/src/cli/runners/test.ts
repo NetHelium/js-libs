@@ -1,6 +1,7 @@
 import path from "node:path";
+import { playwright } from "@vitest/browser-playwright";
 import chalk from "chalk";
-import { type UserConfig, startVitest } from "vitest/node";
+import { startVitest, type TestUserConfig } from "vitest/node";
 import { getToolsProject } from "../../utils";
 import { printBanner, printError } from "../messages";
 
@@ -137,7 +138,7 @@ export default async (options: TestRunnerOptions) => {
   const { enabled: regularTestsEnabled, environment } = regular;
   const { enabled: browserTestsEnabled, browsers, headless } = browser;
 
-  const vitestOptions: UserConfig = {
+  const vitestOptions: TestUserConfig = {
     typecheck: {
       tsconfig: path.resolve(projectWorkingDir, tsconfig),
     },
@@ -202,7 +203,7 @@ export default async (options: TestRunnerOptions) => {
         include: [path.join(projectWorkingDir, browserTestsGlob)],
         browser: {
           enabled: true,
-          provider: "playwright",
+          provider: playwright(),
           headless,
           instances: browsers.map((browser) => ({ browser })),
         },
@@ -233,7 +234,7 @@ export default async (options: TestRunnerOptions) => {
       provider: "v8",
       reportsDirectory: path.join(projectWorkingDir, ".nh/coverage"),
       allowExternal: true,
-      include: [path.join(projectWorkingDir, "**")],
+      include: [path.join(projectWorkingDir, "**/*.ts")],
     };
   }
 
@@ -243,7 +244,7 @@ export default async (options: TestRunnerOptions) => {
     process.chdir(toolsProjectPath);
   }
 
-  await startVitest("test", [], vitestOptions);
+  await startVitest([], vitestOptions);
 
   if (browserTestsEnabled || coverageEnabled) {
     process.chdir(projectWorkingDir);
