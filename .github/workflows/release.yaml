@@ -5,35 +5,114 @@ on:
     branches:
       - main
 
+# Reset permissions so that each job can explicitly specify the ones it needs
+permissions: {}
+
+# Avoid concurrent runs for the same branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
 jobs:
-  release:
-    # Prevent the job from running on forks (publish wouldn't work anyway without the npm token)
-    if: github.repository == 'NetHelium/js-libs'
-    permissions:
-      contents: write
-      pull-requests: write
-    name: Manage package releases
+  select-mode:
+    if: github.repository == 'NetHelium/js-libs' # Prevent the job to run on forks
     runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.select-mode.outputs.mode }}
+      publish-plan-artifact-id: ${{ steps.select-mode.outputs.publish-plan-artifact-id }}
+    permissions:
+      contents: read # Just read access to checkout the repo
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-      - name: Setup node
-        uses: actions/setup-node@v4
+        uses: actions/checkout@v7
         with:
-          node-version: 22
-          cache: pnpm
-      - name: Install dependencies
-        run: pnpm install
+          persist-credentials: false # Disable persisting git credentials on disk
+      - name: Setup runtime (pnpm, node and dependencies)
+        uses: pnpm/setup@v3
+        with:
+          runtime: node@24
+          cache: true
       - name: Disable telemetry of Turborepo
         run: pnpm turbo telemetry disable
-      - name: Manage release PR or publish packages
-        uses: changesets/action@v1
+      - name: Select changesets mode
+        id: select-mode
+        uses: changesets/action/select-mode@v2
+
+  version:
+    if: needs.select-mode.outputs.mode == 'version'
+    needs: select-mode
+    runs-on: ubuntu-latest
+    outputs:
+      version-dir-artifact-id: ${{ steps.version.outputs.version-dir-artifact-id }}
+    permissions:
+      contents: write # Allow changesets to commit version changes
+      pull-requests: write # Allow changesets to create a release PR
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
         with:
-          title: Version packages
-          commit: 'chore: version packages'
-          publish: pnpm release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          persist-credentials: false # Disable persisting git credentials on disk
+      - name: Setup runtime (pnpm, node and dependencies)
+        uses: pnpm/setup@v3
+        with:
+          runtime: node@24
+          cache: false # Avoid cache poisoning
+      - name: Disable telemetry of Turborepo
+        run: pnpm turbo telemetry disable
+      - name: Version packages
+        id: version
+        uses: changesets/action/version@v2
+        with:
+          pr-title: Version packages
+          commit-message: 'chore: version packages'
+
+  pack:
+    if: needs.select-mode.outputs.mode == 'publish'
+    needs: select-mode
+    runs-on: ubuntu-latest
+    outputs:
+      pack-dir-artifact-id: ${{ steps.pack.outputs.pack-dir-artifact-id }}
+    permissions:
+      contents: read # Just read access to checkout the repo
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false # Disable persisting git credentials on disk
+      - name: Setup runtime (pnpm, node and dependencies)
+        uses: pnpm/setup@v3
+        with:
+          runtime: node@24
+          cache: false # Avoid cache poisoning
+      - name: Disable telemetry of Turborepo
+        run: pnpm turbo telemetry disable
+      - name: Build packages
+        run: pnpm build
+      - name: Pack packages
+        id: pack
+        uses: changesets/action/pack@v2
+        with:
+          publish-plan-artifact-id: ${{ needs.select-mode.outputs.publish-plan-artifact-id }}
+
+  publish:
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Allow changesets to create releases
+      id-token: write # Needed for trusted publishing
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false # Disable persisting git credentials on disk
+      - name: Setup runtime (pnpm, node and dependencies)
+        uses: pnpm/setup@v3
+        with:
+          runtime: node@24
+          cache: false # Avoid cache poisoning
+      - name: Disable telemetry of Turborepo
+        run: pnpm turbo telemetry disable
+      - name: Publish packages
+        uses: changesets/action/publish@v2
+        with:
+          pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
+          script: pnpm release
