@@ -18,7 +18,7 @@ jobs:
         uses: withastro/action@v6
         with:
           path: ./docs
-          node-version: 26
+          node-version: 24
           package-manager: pnpm@latest
 
   deploy:
