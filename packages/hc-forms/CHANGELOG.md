@@ -2,9 +2,9 @@
 
 ## 1.3.0
 
-### Minor Changes
+### Nouvelles fonctionnalités
 
-- [`6f2cc39`](https://github.com/NetHelium/js-libs/commit/6f2cc39b78d3ad35fe61ba43884c51ca8c0d5ff7) Thanks [@RonanHenry35](https://github.com/RonanHenry35)! - Ajout des attributs sandbox et referrerpolicy pour appliquer des restrictions sur le contenu de l'iframe générée.
+- [`6f2cc39`](https://github.com/NetHelium/js-libs/commit/6f2cc39b78d3ad35fe61ba43884c51ca8c0d5ff7) ([@RonanHenry35](https://github.com/RonanHenry35)) - Ajout des attributs sandbox et referrerpolicy pour appliquer des restrictions sur le contenu de l'iframe générée.
 
 ## 1.2.0
 
