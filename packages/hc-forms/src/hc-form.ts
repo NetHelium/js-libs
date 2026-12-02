@@ -115,6 +115,27 @@ export default class HcForm extends LitElement {
   paddingBottom = 0;
 
   /**
+   * Controls the restrictions applied to the content of the form. The value can either be empty to
+   * apply all restrictions, or space-separated tokens to lift particular restrictions.
+   *
+   * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#sandbox
+   *
+   * @default "allow-scripts allow-forms allow-same-origin"
+   */
+  @property({ type: String })
+  sandbox = "allow-scripts allow-forms allow-same-origin";
+
+  /**
+   * Indicates which referrer to send when fetching the form's resource.
+   *
+   * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#referrerpolicy
+   *
+   * @default "strict-origin-when-cross-origin"
+   */
+  @property({ type: String })
+  referrerpolicy = "strict-origin-when-cross-origin";
+
+  /**
    * Current HCT data extracted from the host page.
    */
   @state()
@@ -351,6 +372,8 @@ export default class HcForm extends LitElement {
         title=${translate("iframeTitle", { vars: { formId: this.#formIdentifier } })}
         src=${this.#src}
         style=${`height: ${this.height}px;`}
+        sandbox=${this.sandbox}
+        referrerpolicy=${this.referrerpolicy}
       ></iframe>
     `;
   }

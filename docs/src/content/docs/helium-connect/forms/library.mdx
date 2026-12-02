@@ -265,6 +265,25 @@ Si votre site utilise notre solution de tracking **HCT**, la librairie chargera 
 site dans l'iframe du formulaire afin de faire le lien entre l'internaute qui navigue sur le site et 
 celui qui remplit le formulaire.
 
+### Application de restrictions <Badge text="Depuis v1.3.0" />
+
+Les attributs <a href="https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/iframe#sandbox" target="_blank">`sandbox`</a>
+et <a href="https://developer.mozilla.org/fr-FR/docs/Web/HTML/Reference/Elements/iframe#referrerpolicy" target="_blank">`referrerpolicy`</a>
+sont automatiquement ajoutés à l'iframe générée avec les valeurs par défaut suivantes :
+
+* **sandbox** : `allow-scripts allow-forms allow-same-origin`
+* **referrerpolicy** : `strict-origin-when-cross-origin`
+
+Ces attributs peuvent être overridées en renseignant d'autres valeurs sur le `<hc-form>` :
+
+```html
+<hc-form
+  url="URL_FORMULAIRE"
+  sandox="allow-forms allow-top-navigation"
+  referrerpolicy="strict-origin"
+></hc-form>
+```
+
 ## Licence
 
 Cette librairie est mise à disposition sous licence 
