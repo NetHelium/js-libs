@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 # Reset permissions so that each job can explicitly specify the ones it needs
 permissions: {}
