@@ -6,6 +6,7 @@
       "repo": "NetHelium/js-libs"
     }
   ],
+  "format": false,
   "commit": false,
   "fixed": [],
   "linked": [],
